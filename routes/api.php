@@ -17,3 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Public (or token-protected) API for berkas listing (paginated)
+use App\Http\Controllers\BerkasController;
+Route::get('/berkas', [BerkasController::class, 'data']);

@@ -15,10 +15,16 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('username', 100)->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['admin', 'petugas', 'viewer'])->default('viewer');
             $table->rememberToken();
             $table->timestamps();
+            
+            // Indexes for better performance
+            $table->index('role');
+            $table->index('username');
         });
     }
 
